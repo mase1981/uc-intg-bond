@@ -1,131 +1,197 @@
-# Bond Integration for Unfolded Circle Remote
+# Bond Integration for Unfolded Circle Remote 2/3
 
+Control your Bond-connected ceiling fans, fireplaces, and other RF/IR devices directly from your Unfolded Circle Remote 2 or Remote 3 with **PIN-based authentication**, **auto-discovery**, and **full device support**.
+
+![Bond](https://img.shields.io/badge/Bond-RF%2FIR%20Control-blue)
+[![GitHub Release](https://img.shields.io/github/v/release/mase1981/uc-intg-bond?style=flat-square)](https://github.com/mase1981/uc-intg-bond/releases)
+![License](https://img.shields.io/badge/license-MPL--2.0-blue?style=flat-square)
+[![GitHub issues](https://img.shields.io/github/issues/mase1981/uc-intg-bond?style=flat-square)](https://github.com/mase1981/uc-intg-bond/issues)
+[![Community Forum](https://img.shields.io/badge/community-forum-blue?style=flat-square)](https://community.unfoldedcircle.com/)
 [![Discord](https://badgen.net/discord/online-members/zGVYf58)](https://discord.gg/zGVYf58)
-![GitHub Release](https://img.shields.io/github/v/release/mase1981/uc-intg-bond)
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/mase1981/uc-intg-bond/total)
-![License](https://img.shields.io/badge/license-MPL--2.0-blue)
-[![Buy Me A Coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg)](https://buymeacoffee.com/meirmiyara)
-[![PayPal](https://img.shields.io/badge/PayPal-donate-blue.svg)](https://paypal.me/mmiyara)
-[![Github Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-30363D?&logo=GitHub-Sponsors&logoColor=EA4AAA)](https://github.com/sponsors/mase1981/button)
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/mase1981/uc-intg-bond/total?style=flat-square)
+[![Buy Me A Coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg?style=flat-square)](https://buymeacoffee.com/meirmiyara)
+[![PayPal](https://img.shields.io/badge/PayPal-donate-blue.svg?style=flat-square)](https://paypal.me/mmiyara)
+[![Github Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-30363D?&logo=GitHub-Sponsors&logoColor=EA4AAA&style=flat-square)](https://github.com/sponsors/mase1981)
 
-
-Control your Bond-connected ceiling fans, fireplaces, and other RF/IR devices directly from your Unfolded Circle Remote.
 
 ## Features
 
-- **PIN-based Authentication**: Secure setup using your Bond device's PIN
-- **Auto-discovery**: Automatically find Bond hubs on your local network
-- **Full Device Support**: Control ceiling fans, fireplaces, motorized shades, lights, and more
-- **Device-specific UI**: Customized control pages based on device type with clear text labels
-- **Real-time Control**: Direct communication with Bond Local API
-- **Command Throttling**: Prevents rapid-fire commands that could cause errors
-- **Multiple Deployment Options**: Install via tar.gz or Docker
+This integration provides comprehensive control of Bond-connected devices through the Bond Local API, delivering seamless integration with your Unfolded Circle Remote for complete RF/IR device control.
 
-## Supported Devices
+---
+## ❤️ Support Development ❤️
 
-- **Ceiling Fans (CF)**: Power, speed control, direction, light control
-- **Fireplaces (FP)**: Power, flame control, fan control
-- **Motorized Shades (MS)**: Open/close, position control
-- **Lights (LT)**: On/off, brightness control
-- **Generic devices (GX)**: Basic power and available action controls
+If you find this integration useful, consider supporting development:
 
-## Requirements
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-pink?style=for-the-badge&logo=github)](https://github.com/sponsors/mase1981)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/meirmiyara)
+[![PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/mmiyara)
 
-- Unfolded Circle Remote with firmware 1.7.0 or later
-- Bond hub (Bridge or Smart by Bond devices) on the same local network
-- Bond hub firmware v2.0 or later
-- Bond device PIN (found on device label)
+Your support helps maintain this integration. Thank you! ❤️
+---
 
-## Quick Start
+### 🎛️ **Device Control**
 
-### Method 1: Install from Release (Recommended)
+#### **Ceiling Fans (CF)**
+- **Power Control** - Turn on/off, toggle
+- **Speed Control** - Adjust fan speed (multiple levels)
+- **Direction Control** - Reverse fan direction
+- **Light Control** - Integrated light on/off and toggle
 
-1. Download the latest `uc-intg-bond-vX.X.X.tar.gz` from [Releases](https://github.com/mase1981/uc-intg-bond/releases)
-2. Open your Remote's web configurator
-3. Navigate to **Integrations** → **Add Integration**
-4. Upload the downloaded tar.gz file
-5. Follow the setup wizard:
-   - Enter your Bond hub IP address (e.g., `192.168.1.100`)
-   - Enter the 4-digit PIN from your Bond device label
-6. Integration will unlock your Bond device, discover devices, and create remote controls
+#### **Fireplaces (FP)**
+- **Power Control** - Turn on/off, toggle
+- **Flame Control** - Adjust flame height
+- **Fan Control** - Blower fan speed adjustment
 
-### Method 2: Docker Deployment
+#### **Motorized Shades (MS)**
+- **Position Control** - Open/close, position adjustment
+- **Stop Command** - Stop movement at current position
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/mase1981/uc-intg-bond.git
-   cd uc-intg-bond
-   ```
+#### **Lights (LT)**
+- **Power Control** - On/off, toggle
+- **Brightness Control** - Adjust light brightness levels
 
-2. **Create required directories**:
-   ```bash
-   mkdir -p config logs
-   ```
+#### **Generic Devices (GX)**
+- **Power Control** - Basic on/off and toggle
+- **Action Support** - All available device actions
 
-3. **Start with Docker Compose**:
-   ```bash
-   docker-compose up -d
-   ```
+### 🔐 **Authentication & Discovery**
 
-4. **Configure via Remote**:
-   - Add integration in Remote web configurator
-   - Point to `http://your-docker-host:9090`
-   - Complete setup with Bond IP and PIN
+#### **PIN-based Authentication**
+- **Secure Setup** - Using your Bond device's PIN
+- **Automatic Unlock** - Integration unlocks Bond device with PIN
+- **Token Management** - Secure token storage for future use
 
-5. **Check logs**:
-   ```bash
-   docker-compose logs -f bond-integration
-   ```
+#### **Auto-discovery**
+- **Network Discovery** - Automatically find Bond hubs on local network
+- **Device Discovery** - All configured devices automatically discovered
+- **Real-time Updates** - Periodic polling for device state
 
-## Setup Process
+### 🎮 **Remote Control Entity**
 
-### Finding Your Bond IP Address
+#### **Multi-Page UI**
+- **Main Page** - Overview with all devices and quick controls
+- **Device Pages** - Individual pages for each device
+- **Clear Labels** - Device-specific UI with descriptive text
+- **Organized Controls** - Grouped by function for easy access
 
-The integration will attempt auto-discovery, but you can also find your Bond IP manually:
+#### **Physical Button Mapping**
+- **Power Button** - Primary device power toggle
+- **Volume Buttons** - Fan speed or level control
+- **Channel Buttons** - Available for custom mapping
 
-1. **Router Admin Panel**: Check connected devices. For best results give your bond hub a static IP
+### **Protocol Requirements**
+
+- **Protocol**: Bond Local HTTP API v2
+- **Network Access**: Bond hub must be on same local network
+- **Authentication**: 4-digit PIN from device label
+- **Connection**: Direct HTTP communication with command throttling
+- **Polling**: 30-second interval for state updates
+
+### **Network Requirements**
+
+- **Local Network Access** - Integration requires same network as Bond hub
+- **HTTP Protocol** - Bond Local API
+- **Static IP Recommended** - Bond hub should have static IP or DHCP reservation
+- **Firewall** - Must allow HTTP traffic
+
+## Installation
+
+### Option 1: Remote Web Interface (Recommended)
+1. Navigate to the [**Releases**](https://github.com/mase1981/uc-intg-bond/releases) page
+2. Download the latest `uc-intg-bond-<version>-aarch64.tar.gz` file
+3. Open your remote's web interface (`http://your-remote-ip`)
+4. Go to **Settings** → **Integrations** → **Add Integration**
+5. Click **Upload** and select the downloaded `.tar.gz` file
+
+### Option 2: Docker (Advanced Users)
+
+The integration is available as a pre-built Docker image from GitHub Container Registry:
+
+**Image**: `ghcr.io/mase1981/uc-intg-bond:latest`
+
+**Docker Compose:**
+```yaml
+services:
+  uc-intg-bond:
+    image: ghcr.io/mase1981/uc-intg-bond:latest
+    container_name: uc-intg-bond
+    network_mode: host
+    volumes:
+      - </local/path>:/data
+    environment:
+      - UC_CONFIG_HOME=/data
+      - UC_INTEGRATION_HTTP_PORT=9090
+      - UC_INTEGRATION_INTERFACE=0.0.0.0
+      - PYTHONPATH=/app
+    restart: unless-stopped
+```
+
+**Docker Run:**
+```bash
+docker run -d --name uc-bond --restart unless-stopped --network host -v bond-config:/app/config -e UC_CONFIG_HOME=/app/config -e UC_INTEGRATION_INTERFACE=0.0.0.0 -e UC_INTEGRATION_HTTP_PORT=9090 -e PYTHONPATH=/app ghcr.io/mase1981/uc-intg-bond:latest
+```
+
+## Configuration
+
+### Step 1: Prepare Your Bond Device
+
+**IMPORTANT**: Bond hub must be powered on and connected to your network before adding the integration.
+
+#### Find Your Bond IP Address:
+1. **Router Admin Panel**: Check connected devices (recommended: set static IP)
 2. **Bond App**: Look in device settings
 3. **Network Scanner**: Use tools like Advanced IP Scanner
 4. **Command Line**:
    ```bash
    # Windows
    arp -a | findstr "b0-ce-18"
-   
+
    # Linux/Mac
    arp -a | grep "b0:ce:18"
    ```
 
-### Finding Your Bond PIN
+#### Find Your Bond PIN:
+- Look for a 4-digit number on a sticker on your Bond device (usually on the bottom or back)
 
-Look for a 4-digit number on a sticker on your Bond device (usually on the bottom or back).
+#### Network Setup:
+- **Wired Connection**: Recommended for stability
+- **Static IP**: Recommended via DHCP reservation
+- **Firewall**: Allow HTTP traffic
+- **Network Isolation**: Must be on same subnet as Remote
 
-### Authentication Process
+### Step 2: Setup Integration
 
-1. **PIN Entry**: Enter your Bond IP and PIN during setup
-2. **Automatic Unlock**: Integration unlocks your Bond device using the PIN
-3. **Token Retrieval**: A secure token is obtained and stored for future use
-4. **Device Discovery**: All configured devices are automatically discovered
+1. After installation, go to **Settings** → **Integrations**
+2. The Bond integration should appear in **Available Integrations**
+3. Click **"Configure"** to begin setup:
 
-### Troubleshooting Setup
+#### **Configuration:**
+- **Bond IP Address**: Enter Bond hub IP (e.g., 192.168.1.100)
+- **Bond PIN**: Enter 4-digit PIN from device label
+- Click **Complete Setup**
 
-**Bond Device Locked**: If your Bond device is locked and no PIN works:
-1. Power cycle your Bond device (unplug for 10 seconds)
-2. Within 10 minutes, retry setup - device will be temporarily unlocked
-3. Complete setup during this window
+#### **Authentication Process:**
+- Integration unlocks Bond device using PIN
+- Secure token obtained and stored
+- All configured devices discovered
+- Remote control entities created
 
-## Usage
+4. Integration will create entities:
+   - **Remote**: `remote.bond_[device_name]` for each device
+   - **Main Remote**: Overview page with all devices
 
-### Remote Control
+## Using the Integration
 
-The integration creates a remote entity with multiple pages:
+### Remote Control Entities
 
-1. **Main Page**: Overview with all devices and quick controls
-2. **Device Pages**: Individual pages for each device with all available controls
+The integration creates remote entities with multiple pages:
 
-### Button Layout
+- **Main Page**: Overview with all devices and quick controls
+  - Device names above control buttons
+  - "Turn On", "Turn Off", "Toggle" for each device
 
-- **Main Page**: Device names above control buttons ("Turn On", "Turn Off", "Toggle")
-- **Device Pages**: Organized controls grouped by function:
+- **Device Pages**: Individual pages for each device
   - **Power Controls**: Turn On, Turn Off, Power Toggle
   - **Level Controls**: Speed +/-, Flame +/-, Brightness +/-
   - **Light Controls**: Light On/Off, Light Toggle
@@ -137,139 +203,37 @@ The integration creates a remote entity with multiple pages:
 - **Volume Up/Down**: Fan speed or level control
 - **Channel Buttons**: Available for custom mapping
 
-## Configuration
+### Supported Device Types
 
-Configuration is automatically saved to `config.json`:
+| Type | Description | Controls |
+|------|-------------|----------|
+| Ceiling Fans (CF) | Power, speed, direction, light | Full control |
+| Fireplaces (FP) | Power, flame, fan | Full control |
+| Motorized Shades (MS) | Open/close, position | Full control |
+| Lights (LT) | On/off, brightness | Full control |
+| Generic (GX) | Basic controls | Available actions |
 
-```json
-{
-  "bond_ip": "192.168.1.100",
-  "bond_token": "your_secure_token",
-  "bond_name": "Bond Hub",
-  "polling_interval": 30,
-  "devices": {
-    "device_id": {
-      "name": "Living Room Fan",
-      "type": "CF",
-      "actions": ["TurnOn", "TurnOff", "SetSpeed", "ToggleLight"]
-    }
-  }
-}
-```
+## Credits
 
-## Development
-
-### Local Development Setup
-
-1. **Prerequisites**:
-   ```bash
-   python -m venv venv
-   # Windows:
-   venv\Scripts\activate
-   # Linux/Mac:
-   source venv/bin/activate
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run integration**:
-   ```bash
-   python -m uc_intg_bond.driver
-   ```
-
-4. **Debug mode**:
-   ```bash
-   export UC_LOG_LEVEL=DEBUG
-   python -m uc_intg_bond.driver
-   ```
-
-### Building Docker Image
-
-```bash
-# Build image
-docker build -t uc-intg-bond:latest .
-
-# Run container
-docker run -d \
-  --name uc-intg-bond \
-  -p 9090:9090 \
-  -v $(pwd)/config:/app/config \
-  -v $(pwd)/logs:/app/logs \
-  uc-intg-bond:latest
-```
-
-## API Reference
-
-This integration uses the Bond Local HTTP API v2. For detailed API documentation:
-- [Bond Local API Documentation](https://docs-local.appbond.com/)
-
-## Troubleshooting
-
-### Common Issues
-
-**Connection Issues**:
-- Ensure Bond hub and Remote are on the same network
-- Verify Bond IP address is correct
-- Check firewall settings
-
-**Authentication Issues**:
-- Verify PIN from device label (4 digits)
-- Try power cycling Bond device if locked
-- Complete setup within 10 minutes of power cycle
-
-**Device Not Responding**:
-- Check Bond hub connection to device in Bond app
-- Verify device is properly configured in Bond app
-- Restart integration if devices changed
-
-**Command Errors**:
-- Commands are throttled to prevent rapid-fire (1 second minimum)
-- Check logs for specific error messages
-- Verify device supports the requested action
-
-### Debug Logging
-
-Enable debug logging to troubleshoot issues:
-
-```bash
-# Environment variable
-export UC_LOG_LEVEL=DEBUG
-
-# Or check integration logs in Remote web configurator
-```
-
-### Log Locations
-
-- **Remote Integration**: Check via Remote web configurator
-- **Docker**: `docker-compose logs -f bond-integration`
-- **Local Dev**: Console output
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature-name`
-3. Make your changes and add tests
-4. Ensure all tests pass: `pytest`
-5. Format code: `black uc_intg_bond && isort uc_intg_bond`
-6. Submit a pull request
+- **Developer**: Meir Miyara
+- **Bond**: RF/IR device control platform
+- **Unfolded Circle**: Remote 2/3 integration framework (ucapi)
+- **Protocol**: Bond Local HTTP API v2
+- **Community**: Testing and feedback from UC community
 
 ## License
 
-This project is licensed under the Mozilla Public License 2.0 - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Mozilla Public License 2.0 (MPL-2.0) - see LICENSE file for details.
 
-## Acknowledgments
+## Support & Community
 
-- [Unfolded Circle](https://unfoldedcircle.com/) for the Remote and integration framework
-- [Bond](https://bondhome.io/) for their comprehensive local API
-- The Unfolded Circle community for feedback and testing
+- **GitHub Issues**: [Report bugs and request features](https://github.com/mase1981/uc-intg-bond/issues)
+- **UC Community Forum**: [General discussion and support](https://community.unfoldedcircle.com/)
+- **Developer**: [Meir Miyara](https://www.linkedin.com/in/meirmiyara)
+- **Bond Support**: [Official Bond Support](https://bondhome.io/support/)
 
-## Support
+---
 
-- **Issues**: [GitHub Issues](https://github.com/mase1981/uc-intg-bond/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/mase1981/uc-intg-bond/discussions)
-- **Community**: [Unfolded Circle Community](https://community.unfoldedcircle.com/)
+**Made with ❤️ for the Unfolded Circle and Bond Communities**
 
-**Hope you enjoy this integration, thank you: Meir Miyara.**
+**Thank You**: Meir Miyara
