@@ -34,9 +34,8 @@ except (FileNotFoundError, json.JSONDecodeError):
 async def main() -> None:
     """Integration entry point."""
     from ucapi import DeviceStates
-    from ucapi_framework import get_config_path
 
-    from uc_intg_bond.config import BondConfig, BondConfigManager, migrate_legacy_config
+    from uc_intg_bond.config import BondConfig, BondConfigManager, migrate_legacy_config, resolve_config_dir
     from uc_intg_bond.driver import BondDriver
     from uc_intg_bond.setup_flow import BondSetupFlow
 
@@ -52,7 +51,7 @@ async def main() -> None:
     _LOG.info("Starting Bond integration v%s", __version__)
 
     driver = BondDriver()
-    config_path = get_config_path(driver.api.config_dir_path or "")
+    config_path = resolve_config_dir(driver.api.config_dir_path or "")
     migrate_legacy_config(config_path)
     config_manager = BondConfigManager(
         config_path,

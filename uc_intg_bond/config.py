@@ -7,7 +7,7 @@ import shutil
 from dataclasses import dataclass, field
 from typing import Any
 
-from ucapi_framework import BaseConfigManager
+from ucapi_framework import BaseConfigManager, get_config_path
 
 _LOG = logging.getLogger(__name__)
 
@@ -27,6 +27,13 @@ class BondConfig:
 
 class BondConfigManager(BaseConfigManager[BondConfig]):
     pass
+
+
+def resolve_config_dir(api_dir: str) -> str:
+    """Keep using the directory that already holds config.json from earlier versions."""
+    if api_dir and os.path.isfile(os.path.join(api_dir, _CONFIG_FILE)):
+        return api_dir
+    return get_config_path(api_dir)
 
 
 def migrate_legacy_config(config_dir: str) -> None:
