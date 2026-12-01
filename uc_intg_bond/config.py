@@ -1,152 +1,75 @@
-"""
-Configuration management for Bond integration.
-
-:copyright: (c) 2024 by Meir Miyara
-:license: MPL-2.0, see LICENSE for more details.
-"""
+"""Configuration for the Bond integration."""
 
 import json
 import logging
-from typing import Any, Dict, Optional
+import os
+import shutil
+from dataclasses import dataclass, field
+from typing import Any
+
+from ucapi_framework import BaseConfigManager
 
 _LOG = logging.getLogger(__name__)
 
+BOND_DEVICE_ID = "bond"
+_CONFIG_FILE = "config.json"
 
+
+@dataclass
 class BondConfig:
-    """Configuration management for Bond integration."""
-    
-    def __init__(self, config_file_path: str):
-        """Initialize configuration with file path."""
-        self._config_file_path = config_file_path
-        self._config_data: Dict[str, Any] = {}
-        self._load_config()
-    
-    def _load_config(self) -> None:
-        """Load configuration from file."""
+    identifier: str = BOND_DEVICE_ID
+    name: str = "Bond"
+    host: str = ""
+    token: str = ""
+    polling_interval: int = 30
+    devices: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+
+class BondConfigManager(BaseConfigManager[BondConfig]):
+    pass
+
+
+def migrate_legacy_config(config_dir: str) -> None:
+    """Convert the pre-1.1.0 flat config.json into the framework device list."""
+    path = os.path.join(config_dir, _CONFIG_FILE)
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return
+    if not isinstance(data, dict):
+        return
+
+    host = str(data.get("bond_ip") or "").strip()
+    token = str(data.get("bond_token") or "")
+    devices = data.get("devices")
+    migrated: list[dict[str, Any]] = []
+    if host and token:
         try:
-            with open(self._config_file_path, 'r', encoding='utf-8') as f:
-                self._config_data = json.load(f)
-            _LOG.debug("Configuration loaded successfully")
-        except FileNotFoundError:
-            _LOG.debug("Configuration file not found, starting with empty config")
-            self._config_data = {}
-        except json.JSONDecodeError as e:
-            _LOG.error("Error parsing configuration file: %s", e)
-            self._config_data = {}
-        except Exception as e:
-            _LOG.error("Error loading configuration: %s", e)
-            self._config_data = {}
-    
-    def _save_config(self) -> bool:
-        """Save configuration to file."""
-        try:
-            with open(self._config_file_path, 'w', encoding='utf-8') as f:
-                json.dump(self._config_data, f, indent=2, ensure_ascii=False)
-            _LOG.debug("Configuration saved successfully")
-            return True
-        except Exception as e:
-            _LOG.error("Error saving configuration: %s", e)
-            return False
-    
-    def is_configured(self) -> bool:
-        """Check if the integration is configured with valid Bond IP."""
-        bond_ip = self.get_bond_ip()
-        return bond_ip is not None and bond_ip.strip() != ""
-    
-    def set_bond_ip(self, bond_ip: str) -> bool:
-        """Set Bond device IP address."""
-        try:
-            self._config_data["bond_ip"] = bond_ip.strip()
-            return self._save_config()
-        except Exception as e:
-            _LOG.error("Error setting Bond IP: %s", e)
-            return False
-    
-    def get_bond_ip(self) -> Optional[str]:
-        """Get the Bond device IP address."""
-        return self._config_data.get("bond_ip")
-    
-    def set_bond_token(self, token: str) -> bool:
-        """Set Bond device local token."""
-        try:
-            self._config_data["bond_token"] = token
-            return self._save_config()
-        except Exception as e:
-            _LOG.error("Error setting Bond token: %s", e)
-            return False
-    
-    def get_bond_token(self) -> Optional[str]:
-        """Get the Bond device local token."""
-        return self._config_data.get("bond_token")
-    
-    def set_bond_info(self, bond_info: Dict[str, Any]) -> bool:
-        """Set Bond device information."""
-        try:
-            self._config_data["bond_info"] = bond_info
-            return self._save_config()
-        except Exception as e:
-            _LOG.error("Error setting Bond info: %s", e)
-            return False
-    
-    def get_bond_info(self) -> Optional[Dict[str, Any]]:
-        """Get stored Bond device information."""
-        return self._config_data.get("bond_info")
-    
-    def get_polling_interval(self) -> int:
-        """Get the polling interval in seconds."""
-        return self._config_data.get("polling_interval", 30)
-    
-    def set_polling_interval(self, interval: int) -> bool:
-        """Set the polling interval."""
-        try:
-            self._config_data["polling_interval"] = max(10, min(300, interval))
-            return self._save_config()
-        except Exception as e:
-            _LOG.error("Error setting polling interval: %s", e)
-            return False
-    
-    def get_all_config(self) -> Dict[str, Any]:
-        """Get all configuration data (for debugging)."""
-        safe_config = self._config_data.copy()
-        if "bond_token" in safe_config:
-            safe_config["bond_token"] = "***HIDDEN***"
-        return safe_config
-    
-    def reset_config(self) -> bool:
-        """Reset all configuration data."""
-        try:
-            self._config_data = {}
-            return self._save_config()
-        except Exception as e:
-            _LOG.error("Error resetting configuration: %s", e)
-            return False
-    
-    def clear_config(self) -> bool:
-        """Clear all configuration data."""
-        return self.reset_config()
-    
-    def set_bond_name(self, name: str) -> bool:
-        """Set Bond device name."""
-        try:
-            self._config_data["bond_name"] = name
-            return self._save_config()
-        except Exception as e:
-            _LOG.error("Error setting Bond name: %s", e)
-            return False
-    
-    def get_bond_name(self) -> Optional[str]:
-        """Get the Bond device name."""
-        return self._config_data.get("bond_name")
-    
-    def set_devices(self, devices: Dict[str, Any]) -> bool:
-        """Set discovered Bond devices."""
-        try:
-            self._config_data["devices"] = devices
-            return self._save_config()
-        except Exception as e:
-            _LOG.error("Error setting devices: %s", e)
-            return False
-    
-    def get_devices(self) -> Dict[str, Any]:
-        """Get discovered Bond devices."""
-        return self._config_data.get("devices", {})
+            interval = max(10, min(300, int(data.get("polling_interval", 30))))
+        except (TypeError, ValueError):
+            interval = 30
+        migrated.append(
+            {
+                "identifier": BOND_DEVICE_ID,
+                "name": str(data.get("bond_name") or "Bond"),
+                "host": host,
+                "token": token,
+                "polling_interval": interval,
+                "devices": devices if isinstance(devices, dict) else {},
+            }
+        )
+
+    try:
+        backup = path + ".v1.bak"
+        if not os.path.exists(backup):
+            shutil.copy2(path, backup)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(migrated, f, ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+        _LOG.info("Migrated legacy configuration (%d hub)", len(migrated))
+    except OSError as err:
+        _LOG.error("Could not migrate legacy configuration: %s", err)

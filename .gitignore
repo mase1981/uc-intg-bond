@@ -1,51 +1,27 @@
-# Create .gitignore file
-echo "# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-pip-wheel-metadata/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environment
+.venv/
 venv/
 env/
-ENV/
-
-# IDE
-.vscode/settings.json
-.vscode/launch.json
-.idea/
-*.swp
-*.swo
-
-# Logs
-logs/
-*.log
-
-# Configuration (contains sensitive data)
+build/
+dist/
+*.spec
+*.tar.gz
+*.egg-info/
 config/
 config.json
-
-# OS
+*.log
+logs/
+.idea/
 .DS_Store
 Thumbs.db
+.vscode/
 
-# Docker
-.dockerignore" > .gitignore
+# Testing files (local only, never push)
+tests/
+simulator/
+
+# Claude (local only)
+.claude/
+knowledge-base/
+*.knowledge.md

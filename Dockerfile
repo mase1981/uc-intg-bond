@@ -46,4 +46,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:9090/ || exit 1
 
 # Run the integration
-CMD ["python", "-m", "uc_intg_bond.driver"]
+CMD ["python", "-m", "uc_intg_bond"]

@@ -1,6 +1,6 @@
 {
   "driver_id": "uc_intg_bond",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "min_core_api": "0.21.0",
   "name": {
     "en": "Bond Smart Home Hub"
@@ -9,7 +9,6 @@
     "en": "Control Bond-connected ceiling fans, fireplaces, and other devices"
   },
   "icon": "uc:b",
-  "port": 9090,
   "developer": {
     "name": "Meir Miyara",
     "email": "meir.miyara@gmail.com"
@@ -22,28 +21,19 @@
     },
     "settings": [
       {
-        "id": "bond_ip",
+        "id": "info",
         "label": {
-          "en": "Bond IP Address"
+          "en": "Setup information"
         },
         "field": {
-          "text": {
-            "placeholder": "Enter Bond IP (e.g., 192.168.1.100)"
-          }
-        }
-      },
-      {
-        "id": "bond_pin",
-        "label": {
-          "en": "Bond PIN (4 digits)"
-        },
-        "field": {
-          "text": {
-            "placeholder": "Enter PIN from device label (e.g., 1234)"
+          "label": {
+            "value": {
+              "en": "Enter the Bond hub IP address on the next screen. If the hub is locked, also enter the PIN from the hub label."
+            }
           }
         }
       }
     ]
   },
-  "release_date": "2024-08-08"
+  "release_date": "2026-12-01"
 }

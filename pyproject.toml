@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uc-intg-bond"
-version = "1.0.1"
+version = "1.1.0"
 description = "Bond integration for Unfolded Circle Remote"
 readme = "README.md"
 license = { "text" = "MPL-2.0" }
@@ -23,10 +23,13 @@ classifiers = [
 ]
 
 dependencies = [
-    "ucapi~=0.3.1",
-    "aiohttp",
-    "asyncio-mqtt",
+    "ucapi>=0.8.0",
+    "ucapi-framework>=1.10.0",
+    "aiohttp>=3.9.0",
 ]
+
+[project.scripts]
+uc-intg-bond = "uc_intg_bond:main"
 
 [project.urls]
 "Homepage" = "https://github.com/mase1981/uc-intg-bond"
